@@ -2,9 +2,7 @@
 import requests
 import matplotlib.pyplot as plt
 
-# Fetch data from Flask API
-url = "https://raw.githubusercontent.com/maroof-mansuri/accuk/main/student.json"
-
+url = "https://raw.githubusercontent.com/maroof-mansuri/accuknox_assignment/main/accuknox_assignment/student.json"
 response = requests.get(url, timeout=10)
 
 # Check API response
