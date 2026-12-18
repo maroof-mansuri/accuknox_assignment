@@ -1,0 +1,9 @@
+{
+  "students": [
+    {"name": "Rahul", "score": 85},
+    {"name": "Priya", "score": 90},
+    {"name": "Aman", "score": 75},
+    {"name": "Sneha", "score": 95},
+    {"name": "Arjun", "score": 80}
+  ]
+}
