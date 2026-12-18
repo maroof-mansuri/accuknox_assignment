@@ -1,0 +1,47 @@
+# Assignment 2 – AI, ML, Deep Learning and LLM
+
+### 1. Where would you rate yourself on LLM, Deep Learning, AI and ML?
+
+- **LLM – B:** I understand how LLMs work and how a chatbot can use one with prompts and extra data. I have built a product chatbot, but it is keyword-based, so I want hands-on practice connecting a real LLM.
+- **Deep Learning – C:** I know the basics of neural networks, but I have not built a deep learning project yet.
+- **AI – B:** I built a product recommendation system with a chatbot, and I made the screens for MediGuide AI, a medicine scanner app that is ready for an AI model to be plugged in. I can build basic AI solutions with guidance.
+- **ML – B:** I trained and tested models on real data. I used TF-IDF and cosine similarity for recommendations, and I built a loan eligibility prediction model with scikit-learn. I also made a Power BI sales dashboard for data analysis. I can do basic ML work and I am learning the advanced parts.
+
+### 2. What are the key architectural components to create a chatbot based on LLM? Please explain the approach at a high level.
+
+A chatbot based on an LLM (Large Language Model, an AI trained on a lot of text) needs these parts:
+
+1. **User interface:** the chat screen where the user types a question. In my projects I built screens like this with HTML, CSS and JavaScript, and with React in MediGuide AI.
+2. **Backend:** it receives the question and passes it between the screen, the data and the LLM. In my recommendation project I used Flask for this.
+3. **LLM:** it reads the question and writes the answer.
+4. **Prompt:** the instructions we give the LLM, for example "answer only from the given data". A good prompt makes answers more accurate.
+5. **Knowledge base:** the documents or database the chatbot answers from. In my project this was the product database in SQLite.
+6. **Vector database:** it stores text as numbers (embeddings) so the chatbot can find information by meaning, not only by exact words.
+7. **Final answer:** the information found is sent to the LLM along with the question, and the LLM writes the reply.
+
+**How it works overall:**
+
+The user asks a question, the backend receives it, and it searches the knowledge base for related information. That information and the question go to the LLM, and the LLM writes the answer. This method is called RAG (Retrieval-Augmented Generation, which means the AI first looks up information and then answers from it).
+
+The chatbot in my project is simpler: it matches keywords in the question to product categories and then shows products from the database. If I upgraded it, I would add an LLM and the RAG steps above, so it could understand questions that don't contain the exact keywords.
+
+### 3. Please explain vector databases. If you were to select a vector database for a hypothetical problem, which one would you choose and why?
+
+A vector database stores data as vectors (lists of numbers that represent meaning). It finds information by meaning instead of exact words. For example, if someone searches "how to reduce a headache", it can also find content about "headache relief" or "migraine remedies", even though the words are different.
+
+I have used the same idea in my product recommendation project. I turned product names and descriptions into TF-IDF vectors (numbers based on how important each word is) and used cosine similarity (a way to measure how close two vectors are) to find products similar to what the user liked. In my loan prediction project I also worked with scikit-learn pipelines, so I am comfortable preparing data and features before they go into a model. I have not used a dedicated vector database yet, but this is the same idea they are built on.
+
+**Hypothetical Problem:**
+
+A healthcare chatbot that answers questions from medical documents. This connects to my MediGuide AI project, which is about medicine information.
+
+I would choose **ChromaDB** because:
+
+- It is easy to learn and works well with Python, which I use.
+- It stores embeddings and does similarity search out of the box.
+- It is a good fit for small and medium projects and for building a quick first version (a prototype).
+- It works well with RAG-style chatbots.
+
+**My Approach:**
+
+I would split the medical documents into small pieces, convert each piece into an embedding and store it in ChromaDB. When a user asks a question, I would convert the question into an embedding too, find the closest pieces in ChromaDB, and send them with the question to the LLM to write the answer. That way the answer comes from the stored medical information and not only from what the LLM already knows.
