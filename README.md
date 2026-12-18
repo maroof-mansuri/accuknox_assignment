@@ -14,7 +14,7 @@ Python and SQLite solutions for Problem Statement 1.
 
 ## How to run
 
-1. Install Python 3 and download this repo.
+1. Install Python 3 and download this repo. 
 2. Open a terminal in the inner `accuknox_assignment` folder (the one with `task1.py`).
 3. Install the libraries:
 
